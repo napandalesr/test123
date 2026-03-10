@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='UTF-8'?><wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://impl.soap.ws.view.fedecafe.com/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ns2="http://schemas.xmlsoap.org/soap/http" xmlns:ns1="http://soap.ws.view.fedecafe.com/" name="SoapWebService" targetNamespace="http://impl.soap.ws.view.fedecafe.com/">
+  <wsdl:import location="http://192.168.24.138:8380/adminuser/SoapWebService?wsdl=SoapService.wsdl" namespace="http://soap.ws.view.fedecafe.com/">
+    </wsdl:import>
+  <wsdl:binding name="SoapWebServiceSoapBinding" type="ns1:SoapService">
+    <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="createAdminUser">
+      <soap:operation soapAction="" style="rpc"/>
+      <wsdl:input name="createAdminUser">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="createAdminUserResponse">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="userPassswordRecovery">
+      <soap:operation soapAction="" style="rpc"/>
+      <wsdl:input name="userPassswordRecovery">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="userPassswordRecoveryResponse">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="userPassswordRecoveryV2">
+      <soap:operation soapAction="" style="rpc"/>
+      <wsdl:input name="userPassswordRecoveryV2">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="userPassswordRecoveryV2Response">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="userAuthenticationExterior">
+      <soap:operation soapAction="" style="rpc"/>
+      <wsdl:input name="userAuthenticationExterior">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="userAuthenticationExteriorResponse">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="userAuthenticationLdapOrAD">
+      <soap:operation soapAction="" style="rpc"/>
+      <wsdl:input name="userAuthenticationLdapOrAD">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="userAuthenticationLdapOrADResponse">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="userAuthentication">
+      <soap:operation soapAction="" style="rpc"/>
+      <wsdl:input name="userAuthentication">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="userAuthenticationResponse">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="userLdap">
+      <soap:operation soapAction="" style="rpc"/>
+      <wsdl:input name="userLdap">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="userLdapResponse">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="validatePasswordx">
+      <soap:operation soapAction="" style="rpc"/>
+      <wsdl:input name="validatePasswordx">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="validatePasswordxResponse">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="userChangePassword">
+      <soap:operation soapAction="" style="rpc"/>
+      <wsdl:input name="userChangePassword">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="userChangePasswordResponse">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createUser">
+      <soap:operation soapAction="" style="rpc"/>
+      <wsdl:input name="createUser">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="createUserResponse">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="assignRole">
+      <soap:operation soapAction="" style="rpc"/>
+      <wsdl:input name="assignRole">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="assignRoleResponse">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="deleteUserRoleLdap">
+      <soap:operation soapAction="" style="rpc"/>
+      <wsdl:input name="deleteUserRoleLdap">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="deleteUserRoleLdapResponse">
+        <soap:body namespace="http://soap.ws.view.fedecafe.com/" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SoapWebService">
+    <wsdl:port binding="tns:SoapWebServiceSoapBinding" name="SoapServiceImplPort">
+      <soap:address location="http://192.168.24.138:8380/adminuser/SoapWebService"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

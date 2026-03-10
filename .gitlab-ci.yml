@@ -1,0 +1,132 @@
+# This file is a template, and might need editing before it works on your project.
+stages: 
+#  - test
+# -fix
+  - build
+  - deploy
+
+docker-build-production:
+  # Official docker image.
+  image: docker:latest
+  environment:
+    name: production
+  when: manual
+  stage: build
+  services:
+    - docker:dind
+  variables:
+    IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_TAG
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+  script:
+    - cat $FILTER > src/main/filters/$FILTERNAME
+    - docker build --build-arg PROFILE="$PROFILE" --pull -t $IMAGE_TAG .
+    - docker push $IMAGE_TAG
+  only:
+    - tags
+
+docker-build-staging:
+  # Official docker image.
+  image: docker:latest
+  environment:
+    name: staging
+  stage: build
+  services:
+    - docker:dind
+  variables:
+    IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+  script:
+    - cat $FILTER > src/main/filters/$FILTERNAME
+    - docker build --build-arg PROFILE="$PROFILE" --pull -t $IMAGE_TAG .
+    - docker push $IMAGE_TAG
+  retry: 1
+  only:
+    - /^release/.*$/i
+    - /^hotfix/.*$/i
+    - /^bugfix/.*$/i
+
+#docker-deploy-staging:
+#  image: bitnami/kubectl:latest
+#  environment: 
+#    name: staging
+#  stage: deploy
+#  services:
+#    - docker:dind
+#  variables:
+#    IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
+#  script:
+#    - echo You should use Ansible here!
+#    - whomi
+#    - sed -i 's/{{TAG_IMAGE}}/$IMAGE_TAG/g' k8s/qa/deploy.template.yml
+#    - ./deploy.sh
+#    #kubectl apply -f k8s/qa/deploy.template.yml
+#  retry:
+#    max: 2
+#    when: runner_system_failure
+#  only:
+#    - /^release/.*$/i
+#    - /^hotfix/.*$/i
+#    - /^bugfix/.*$/i
+#  tags:
+#    - qa
+
+docker-build-development:
+  # Official docker image.
+  image: docker:latest
+  environment:
+    name: development
+  stage: build
+  services:
+    - docker:dind
+  variables:
+    IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+  script:
+    - cat $FILTER > src/main/filters/$FILTERNAME
+    - docker build --build-arg PROFILE="$PROFILE" --pull -t $IMAGE_TAG .
+    - docker push $IMAGE_TAG
+  retry: 2
+  only:
+    - develop
+
+docker-build-feature:
+  # Official docker image.
+  image: docker:latest
+  environment:
+    name: development
+  stage: build
+  services:
+    - docker:dind
+  variables:
+    IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA
+
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+  script:
+    - cat $FILTER > src/main/filters/$FILTERNAME
+    - docker build --build-arg PROFILE="$PROFILE" --pull -t $IMAGE_TAG .
+    - docker push $IMAGE_TAG
+  retry: 1
+  only:
+    - /^feature/.*$/i
+
+#docker-deploy-feature:
+#  image: bitnami/kubectl:latest
+#  environment: 
+#    name: development
+#  stage: deploy
+#  services:
+#    - docker:dind
+#  variables:
+#    IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA
+#  script:
+#    - kubectl -n ambiental-qa get secret gitlab-pull-admin-secret || kubectl apply -f k8s/secret.yml
+#    - sed -i 's/{{TAG_IMAGE}}/$IMAGE_TAG/g' k8s/dev/deploy.template.yml
+#    - kubectl apply -f k8s/dev/deploy.template.yml
+#  only:
+#    - /^feature/.*$/i
+#  tags:
+#    - qa

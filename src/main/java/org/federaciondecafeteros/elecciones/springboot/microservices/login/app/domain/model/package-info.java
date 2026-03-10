@@ -1,0 +1,1 @@
+package org.federaciondecafeteros.elecciones.springboot.microservices.login.app.domain.model;

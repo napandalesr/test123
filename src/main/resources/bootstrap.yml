@@ -1,0 +1,62 @@
+spring:
+
+  application:
+  
+    name: elecciones_login-application
+    
+  main:
+  
+    allow-bean-definition-overriding: true
+    
+  profiles:
+  
+    active: "@profile.active@"
+  
+  cloud:
+  
+    config:
+      
+      fail-fast: true
+      
+      retry:
+      
+        initial-interval: 1000
+        
+        max-attempts: 20
+        
+        multiplier: 1.3
+        
+        max-interval: 2000
+      
+      uri: "@config.server.url@"
+      
+      username: "@config.server.user.name@"
+      
+      password: "@config.server.user.pass@"
+---
+
+spring:
+  
+  profiles: local, development-docker
+  
+  boot:
+  
+    admin:
+    
+      client:
+      
+        url: "@admin.server.url@"
+        
+        username: "@admin.server.user.name@"
+        
+        password: "@admin.server.user.pass@"
+  
+  cloud:
+  
+    kubernetes:
+    
+      enabled: false
+      
+      ribbon:
+      
+        enabled: false

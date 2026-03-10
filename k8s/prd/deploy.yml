@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: config-service
+  namespace: ambiental
+  labels:
+    app:  config-application
+    spring-boot: "true"
+spec:
+  selector:
+    app: config-application
+    environment: production
+  type: NodePort
+  ports:
+    - protocol: TCP
+      port: 80
+      nodePort: 32701
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: config-server
+  namespace: ambiental
+spec:
+  selector:
+      matchLabels:
+        app: config-application
+        environment: production
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: config-application
+        environment: production
+    spec:
+      containers:
+        - name: config-application
+          image: registry.gitlab.com/fnc-linea-base-java/config-server:v1.0
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "900m"
+            limits:
+              memory: "512Mi"
+              cpu: "1000m"
+          imagePullPolicy: Always
+          ports:
+          - containerPort: 8080
+      imagePullSecrets:
+      - name: gitlab-pull-admin-secret
